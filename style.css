@@ -1,0 +1,196 @@
+/* Variables CSS para facilitar la gestión de colores */
+:root {
+    --primary-color: #0077b6; /* Azul brillante */
+    --secondary-color: #00b4d8; /* Azul más claro */
+    --background-color: #f4f7fa; /* Gris claro de fondo */
+    --text-color: #333; /* Gris oscuro para texto */
+    --matched-color: #90e0ef; /* Azul muy claro para cartas encontradas */
+    --card-bg: #ffffff; /* Fondo de carta */
+}
+
+/* Estilos globales y reseteo básico */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--background-color);
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* Encabezado y títulos */
+.game-header {
+    margin-bottom: 25px;
+}
+
+h1 {
+    color: var(--primary-color);
+    font-size: 2.2em;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-style: italic;
+    color: #6c757d;
+    font-size: 1.1em;
+}
+
+/* Contenedor principal */
+.game-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Información del juego (intentos) */
+.game-info {
+    margin-bottom: 20px;
+    font-size: 1.3em;
+    font-weight: 500;
+}
+
+.attempts-count {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+/* Tablero de juego (Grid) */
+.game-board {
+    display: grid;
+    /* 4 columnas de tamaño flexible */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 15px;
+    justify-content: center;
+    max-width: 700px; /* Ancho máximo para el tablero de 4x4 */
+    margin: 20px auto;
+}
+
+/* Estilo base de la carta */
+.card {
+    /* 1:1 Aspect ratio para hacerlas cuadradas */
+    width: 100%;
+    padding-top: 100%; 
+    position: relative; 
+    background: var(--card-bg);
+    border: 3px solid var(--primary-color);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s, background 0.3s, border-color 0.3s;
+    user-select: none; /* Evita que el texto sea seleccionado */
+}
+
+/* Contenido de la carta (para centrar y ocultar el texto inicial) */
+.card-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    box-sizing: border-box;
+    text-align: center;
+    opacity: 0; /* Oculto por defecto */
+    transition: opacity 0.3s;
+    font-size: 0.9em;
+}
+
+/* Estado: Carta volteada */
+.card.flipped {
+    background: var(--primary-color);
+    color: var(--card-bg);
+    cursor: default;
+}
+
+.card.flipped .card-content {
+    opacity: 1;
+}
+
+/* Estado: Carta emparejada (Match) */
+.card.matched {
+    background: var(--matched-color);
+    border-color: var(--secondary-color);
+    color: var(--text-color);
+    transform: scale(0.95);
+    opacity: 0.7;
+    pointer-events: none; /* Desactiva clics */
+}
+
+/* Botón de control (Reiniciar) */
+.control-btn {
+    margin-top: 25px;
+    padding: 12px 25px;
+    background: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: background 0.2s, transform 0.1s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.control-btn:hover {
+    background: #023e8a; /* Azul más oscuro al pasar el ratón */
+    transform: translateY(-2px);
+}
+
+.control-btn:active {
+    transform: translateY(0);
+}
+
+/* Estilos del mensaje de fin de juego */
+.game-end-message {
+    padding: 15px;
+    margin: 15px auto;
+    border-radius: 8px;
+    background: var(--secondary-color);
+    color: #ffffff;
+    max-width: 400px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Media Queries para responsividad (tablets y móviles) */
+@media (max-width: 768px) {
+    .game-board {
+        /* 3 columnas para tabletas */
+        grid-template-columns: repeat(3, 1fr); 
+        gap: 10px;
+        max-width: 500px;
+    }
+    .card-content {
+        font-size: 0.85em;
+    }
+    h1 {
+        font-size: 1.8em;
+    }
+    body {
+        padding: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-board {
+        /* 2 columnas para móviles */
+        grid-template-columns: repeat(2, 1fr); 
+        max-width: 300px;
+    }
+    .card-content {
+        font-size: 0.8em;
+    }
+}
